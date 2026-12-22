@@ -1,0 +1,37 @@
+// The OpenClaw config that scripts/setup.mjs applies, for setting up by hand:
+//   openclaw config patch --file scripts/openclaw.patch.example.json5 --dry-run
+//   openclaw config patch --file scripts/openclaw.patch.example.json5
+// Replace the group ID with your family group's chat ID (a negative number).
+// Objects merge into your existing config; nothing else is changed.
+{
+  plugins: {
+    entries: {
+      clawback: {
+        // false for a real household: no sample data or demo commands, and the daily schedule runs.
+        config: { demoMode: true },
+      },
+    },
+  },
+  channels: {
+    telegram: {
+      groups: {
+        // Anyone in this group can talk to the agent without @-mentioning it,
+        // so here the agent gets ClawBack's tools and the message tool only:
+        // no shell, files, browser or web search.
+        "-1001234567890": {
+          groupPolicy: "open",
+          requireMention: false,
+          // "clawback" is the plugin id: OpenClaw expands it to all of ClawBack's tools.
+          tools: { allow: ["clawback", "message"] },
+        },
+      },
+    },
+  },
+  // The agent calls tools from small scripts (Code Mode). OpenClaw's default
+  // Node executor is not a security boundary, so with other people in the
+  // group the scripts run in the isolated QuickJS executor. "auto" keeps
+  // OpenClaw's automatic activation.
+  tools: {
+    codeMode: { enabled: "auto", executor: "quickjs" },
+  },
+}

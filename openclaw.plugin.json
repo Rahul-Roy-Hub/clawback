@@ -1,0 +1,83 @@
+{
+  "id": "clawback",
+  "name": "ClawBack",
+  "description": "Finds the subscriptions a household forgot about, asks whose they are, alarms before trials turn paid, and verifies every cancellation against the next statement.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "demoMode": {
+        "type": "boolean",
+        "default": false,
+        "description": "Bundle the fictional sample household and the demo commands. The daily schedule is off in demo mode."
+      },
+      "dueHour": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 23,
+        "default": 9,
+        "description": "Hour of the daily run (alarms, reminders, verification), in the household's time zone."
+      },
+      "checkinWeekday": {
+        "type": "string",
+        "enum": [
+          "sun",
+          "mon",
+          "tue",
+          "wed",
+          "thu",
+          "fri",
+          "sat"
+        ],
+        "default": "sun",
+        "description": "Day of the weekly round-up."
+      },
+      "checkinHour": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 23,
+        "default": 18,
+        "description": "Hour of the weekly round-up."
+      },
+      "openclawCommand": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1,
+        "description": "How ClawBack runs the OpenClaw CLI to post messages, for unusual installs. Detected when unset."
+      }
+    }
+  },
+  "reload": {
+    "turnHandover": true
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "skills": [
+    "skills"
+  ],
+  "controlUi": {
+    "entry": "dist/control-ui/6345f22a859852bfae19856ca4329e65713072d5e0366338bd6f4739faceffe6/index.js",
+    "styles": [
+      "dist/control-ui/6345f22a859852bfae19856ca4329e65713072d5e0366338bd6f4739faceffe6/index.css"
+    ]
+  },
+  "contracts": {
+    "tools": [
+      "clawback_setup",
+      "clawback_import_statement",
+      "clawback_log_trial",
+      "clawback_name_merchant",
+      "clawback_overview",
+      "clawback_details",
+      "clawback_decide",
+      "clawback_set_owner",
+      "clawback_checkin",
+      "clawback_due"
+    ]
+  }
+}

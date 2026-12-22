@@ -1,0 +1,23 @@
+{
+  "_note": "SAMPLE DATA. The Rivera household is fictional.",
+  "members": [
+    { "id": "maya", "name": "Maya", "role": "adult" },
+    { "id": "sam", "name": "Sam", "role": "adult" },
+    { "id": "leo", "name": "Leo", "role": "teen" }
+  ],
+  "accounts": [
+    { "id": "maya-checking", "label": "Maya's checking", "ownerId": "maya", "shared": true },
+    { "id": "sam-card", "label": "Sam's card", "ownerId": "sam", "shared": false }
+  ],
+  "settings": { "escalateTo": "maya", "timeZone": "America/Los_Angeles", "demoMode": true },
+  "statements": [
+    { "file": "statements/maya-checking-2026-07-to-10.csv", "accountId": "maya-checking" },
+    { "file": "statements/maya-checking-2026-09-to-12.csv", "accountId": "maya-checking" },
+    { "file": "statements/sam-card-2025-01-to-2026-12.csv", "accountId": "sam-card" }
+  ],
+  "january": [
+    { "file": "january/maya-checking-2027-01.csv", "accountId": "maya-checking" },
+    { "file": "january/sam-card-2027-01.csv", "accountId": "sam-card" }
+  ],
+  "demoStartDay": "2026-12-19"
+}

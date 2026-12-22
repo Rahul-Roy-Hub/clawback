@@ -1,0 +1,25 @@
+{
+  "_note": "Ground truth for the sample household after importing demo/statements on 2026-12-19, written by hand from the planted cases in demo/generate.mjs. Order-independent.",
+  "foundCount": 13,
+  "needOwner": 5,
+  "rejected": [
+    { "file": "maya-checking-2026-09-to-12.csv", "reason": "unreadable amount \"-4O.17\"" },
+    { "file": "sam-card-2025-01-to-2026-12.csv", "reason": "above the header row (statement preamble)", "count": 3 }
+  ],
+  "overlapDuplicatesSkipped": true,
+  "subscriptions": [
+    { "account": "maya-checking", "merchant": "netflix", "cadence": "monthly", "amountCents": 1549, "status": "active", "owner": "everyone", "flags": [] },
+    { "account": "maya-checking", "merchant": "spotify", "cadence": "monthly", "amountCents": 1299, "status": "decide", "owner": null, "flags": ["price_up"] },
+    { "account": "maya-checking", "merchant": "youtube-premium", "cadence": "monthly", "amountCents": 1399, "status": "decide", "owner": null, "flags": ["duplicate"] },
+    { "account": "maya-checking", "merchant": "icloud", "cadence": "monthly", "amountCents": 299, "status": "active", "owner": null, "flags": [] },
+    { "account": "maya-checking", "merchant": "xbox", "cadence": "monthly", "amountCents": 1999, "status": "active", "owner": null, "flags": ["double_charge"] },
+    { "account": "maya-checking", "merchant": "hellofresh", "cadence": "weekly", "amountCents": 4796, "status": "decide", "owner": "everyone", "flags": ["trial_turned_paid"] },
+    { "account": "maya-checking", "merchant": "metro-herald-digital", "cadence": "monthly", "amountCents": 1799, "status": "decide", "owner": null, "flags": ["trial_turned_paid"] },
+    { "account": "maya-checking", "merchant": "paramount-plus", "cadence": "monthly", "amountCents": 799, "status": "maybe_stopped", "owner": "everyone", "flags": ["maybe_stopped"] },
+    { "account": "sam-card", "merchant": "youtube-premium", "cadence": "monthly", "amountCents": 1399, "status": "decide", "owner": "sam", "flags": ["duplicate"] },
+    { "account": "sam-card", "merchant": "audible", "cadence": "annual", "amountCents": 14950, "status": "active", "owner": "sam", "flags": [] },
+    { "account": "sam-card", "merchant": "ironworks-fitness", "cadence": "4-weekly", "amountCents": 3900, "status": "active", "owner": "sam", "flags": [] },
+    { "account": "sam-card", "merchant": "hulu", "cadence": "monthly", "amountCents": 1799, "status": "decide", "owner": "sam", "flags": ["came_back"] },
+    { "account": "sam-card", "merchant": "patreon", "cadence": "monthly", "amountCents": 500, "status": "active", "owner": "sam", "flags": [] }
+  ]
+}

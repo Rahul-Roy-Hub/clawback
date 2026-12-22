@@ -1,0 +1,78 @@
+/*
+ * The standalone Next.js dashboard. It uses the same prefixed Tailwind setup
+ * and the same ClawBack theme as the page inside OpenClaw's Control UI, and
+ * stands in for the host by defining OpenClaw's theme variables itself.
+ */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(cb);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css" layer(utilities) important source(none);
+@import "../src/ui/theme.css";
+/* shadcn/ui's enter and exit animations, built for a prefixed Tailwind. */
+@import "tw-animate-css/prefix";
+
+@source "../src/ui";
+@source "../src/web";
+@source "./";
+
+/* OpenClaw Control UI theme variables: dark by default, as in OpenClaw. */
+:root {
+  --bg: #0e1015;
+  --bg-accent: #13151b;
+  --bg-elevated: #191c24;
+  --bg-hover: #1f2330;
+  --bg-muted: #1f2330;
+  --card: #161920;
+  --text: #bcbcc0;
+  --text-strong: #f4f4f5;
+  --muted: #8b8b94;
+  --border: #1e2028;
+  --border-strong: #ffffff24;
+  --ok: #22c55e;
+  --ok-subtle: #22c55e1f;
+  --warn: #f59e0b;
+  --warn-subtle: #f59e0b1f;
+  --danger: #f87171;
+  --danger-subtle: #f871711f;
+  --info: #60a5fa;
+  --info-subtle: #60a5fa1f;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px #00000033;
+  --shadow-lg: 0 16px 40px #00000059;
+  --font-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+:root[data-theme-mode="light"] {
+  --bg: #faf9f7;
+  --bg-accent: #f4f1ec;
+  --bg-elevated: #ffffff;
+  --bg-hover: #efebe4;
+  --bg-muted: #efebe4;
+  --card: #ffffff;
+  --text: #403c35;
+  --text-strong: #211e1a;
+  --muted: #6e6960;
+  --border: #e8e4dc;
+  --border-strong: #d6d0c5;
+  --ok: #166534;
+  --ok-subtle: #16653414;
+  --warn: #92400e;
+  --warn-subtle: #92400e14;
+  --danger: #b91c1c;
+  --danger-subtle: #b91c1c14;
+  --info: #1d4ed8;
+  --info-subtle: #1d4ed814;
+  --shadow-sm: 0 1px 2px #3c2a180d;
+  --shadow-lg: 0 12px 28px #3c2a1817;
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}

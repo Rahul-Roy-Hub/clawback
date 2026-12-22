@@ -1,0 +1,22 @@
+{
+  "_note": "Ground truth after the demo script (section 7.10 of the design) and importing demo/january on 2027-01-06. Statuses by account and merchant.",
+  "statuses": {
+    "maya-checking|youtube-premium": "cancelled_verified",
+    "maya-checking|hellofresh": "cancelled_verified",
+    "null|disney-plus": "cancelled_verified",
+    "sam-card|hulu": "zombie",
+    "sam-card|youtube-premium": "active",
+    "maya-checking|xbox": "active",
+    "maya-checking|netflix": "active",
+    "maya-checking|spotify": "decide",
+    "maya-checking|icloud": "active",
+    "maya-checking|metro-herald-digital": "decide",
+    "maya-checking|paramount-plus": "maybe_stopped",
+    "sam-card|audible": "active",
+    "sam-card|ironworks-fitness": "active",
+    "sam-card|patreon": "active"
+  },
+  "owners": { "maya-checking|xbox": "leo", "null|disney-plus": "sam" },
+  "avoided": ["null|disney-plus"],
+  "clawedBackYearlyCents": 282972
+}

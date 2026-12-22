@@ -1,0 +1,13 @@
+---------- Forwarded message ----------
+Subject: Your Disney+ free trial has started (SAMPLE RECEIPT)
+To: sam.rivera@example.com
+
+Hi Sam,
+
+Your 7-day free trial started on December 19, 2026.
+When your trial ends, your plan renews at $13.99/month unless you cancel before then.
+
+Plan: Disney+ Premium (monthly)
+Payment method: card ending 0000
+
+This is a fictional receipt made for the ClawBack demo. It is not from Disney.

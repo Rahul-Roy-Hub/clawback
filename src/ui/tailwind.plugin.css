@@ -1,0 +1,15 @@
+/*
+ * Tailwind entry for the page inside OpenClaw's Control UI. No preflight
+ * (it would restyle the host app); utilities are prefixed `cb:` and marked
+ * important so host element styles can't override them.
+ * Built by `npm run css:build` into ./generated/clawback.css.
+ */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(cb);
+@import "tailwindcss/utilities.css" layer(utilities) important source(none);
+@import "./theme.css";
+/* shadcn/ui's enter and exit animations, built for a prefixed Tailwind. */
+@import "tw-animate-css/prefix";
+
+@source "./";
+@source "../control-ui.tsx";

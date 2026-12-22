@@ -1,0 +1,17 @@
+{
+  "_note": "HELD-OUT ground truth, written by hand from make.mjs. Never tune thresholds to this file.",
+  "subscriptions": [
+    { "account": "joint", "merchant": "spotify", "cadence": "monthly", "amountCents": 1199, "status": "decide", "owner": null, "flags": ["duplicate"] },
+    { "account": "joint", "merchant": "spotify", "cadence": "monthly", "amountCents": 1699, "status": "decide", "owner": null, "flags": ["duplicate"] },
+    { "account": "joint", "merchant": "planet-fitness", "cadence": "monthly", "amountCents": 1500, "status": "decide", "owner": null, "flags": ["price_up"] },
+    { "account": "joint", "merchant": "duolingo", "cadence": "monthly", "amountCents": 1299, "status": "maybe_stopped", "owner": null, "flags": ["maybe_stopped"] },
+    { "account": "joint", "merchant": "sunrise-bakery-bread-club", "cadence": "weekly", "amountCents": 1200, "status": "active", "owner": null, "flags": [] },
+    { "account": "joint", "merchant": "peacock", "cadence": "monthly", "amountCents": 799, "status": "decide", "owner": "everyone", "flags": ["possible_trial"] },
+    { "account": "joint", "merchant": "amazon-prime", "cadence": "monthly", "amountCents": 1499, "status": "decide", "owner": "everyone", "flags": ["duplicate"] },
+    { "account": "ines-card", "merchant": "nytimes", "cadence": "4-weekly", "amountCents": 1700, "status": "active", "owner": "ines", "flags": [] },
+    { "account": "ines-card", "merchant": "costco", "cadence": "annual", "amountCents": 6500, "status": "active", "owner": "ines", "flags": [] },
+    { "account": "ines-card", "merchant": "unknown-via-paypal", "cadence": "monthly", "amountCents": 999, "status": "active", "owner": "ines", "flags": [] },
+    { "account": "ines-card", "merchant": "amazon-prime", "cadence": "monthly", "amountCents": 1499, "status": "decide", "owner": "ines", "flags": ["duplicate"] },
+    { "account": "ines-card", "merchant": "max", "cadence": "monthly", "amountCents": 1699, "status": "decide", "owner": "ines", "flags": ["trial_turned_paid"] }
+  ]
+}
