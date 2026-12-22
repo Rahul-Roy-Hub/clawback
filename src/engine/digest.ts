@@ -128,8 +128,13 @@ export function ownerQuestion(h: Household, s: Subscription): ChatMessage {
   );
 }
 
-/** The main question for an item's most important open flag, or null if nothing is open. */
+/**
+ * The main question for an item's most important open flag, or null if nothing is open.
+ * Once someone has said it's cancelled there is nothing to ask: the next statement
+ * proves it, or a new charge turns it into a zombie, which has its own message.
+ */
 export function flagQuestion(h: Household, s: Subscription): ChatMessage | null {
+  if (s.status === "cancelled_unverified" || s.status === "cancelled_verified") return null;
   const open = openFlags(h, s);
   const find = <T extends Flag["type"]>(t: T) => open.find((f): f is Extract<Flag, { type: T }> => f.type === t);
   const keep = btn("Keep it", callbackValue("keep", s.id));
@@ -293,7 +298,13 @@ export function importSummaryMessages(h: Household, summary: ImportSummary): Cha
   }
   const asks: string[] = [];
   if (summary.needOwnerIds.length) asks.push(`${summary.needOwnerIds.length} need an owner`);
-  const decisions = new Set(summary.newFlags.filter((e) => e.flag.type !== "double_charge").map((e) => e.subId));
+  // Count only what followUpQuestions will really ask about.
+  const decisions = new Set(
+    summary.newFlags
+      .filter((e) => e.flag.type !== "double_charge")
+      .map((e) => h.subscriptions.find((x) => x.id === e.subId))
+      .filter((s) => s !== undefined && flagQuestion(h, s) !== null),
+  );
   if (decisions.size) asks.push(`${decisions.size} need a decision`);
   if (asks.length) blocks.push({ type: "context", text: `${asks.join(", ")}. Questions follow.` });
   return [msg({ title: "🦞 ClawBack · statement read", tone: "info", blocks }, [])];

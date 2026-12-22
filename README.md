@@ -186,7 +186,7 @@ flowchart LR
   svc -- "changed event" --> page
 ```
 
-- **The model talks; the code counts.** Every amount, date, merchant name and total comes from ClawBack's engine, never from the model. The skill tells the agent to pass statement files **by reference**: the model never retypes statement rows, and statement text never reaches it as tool output.
+- **The model talks; the code counts.** Every amount, date and total on ClawBack's cards comes from its engine, never from the model. The skill tells the agent to pass statement files **by reference**, so the model never retypes statement rows.
 - **One contract, three callers.** The agent's tools, the Control UI page and the button handler all go through the same operations, validated against [TypeBox schemas](src/plugin/contract.ts). The web demo calls those same operations in the browser.
 - **The engine is plain TypeScript** with no OpenClaw imports ([`src/engine/`](src/engine)):
   - the CSV reader detects the delimiter, the header row, the debit sign and the date order, and sets aside every unreadable row with a reason;
@@ -268,8 +268,8 @@ The plugin's TypeScript imports use `.js` specifiers because OpenClaw runs it on
 
 ## Privacy and safety
 
-- **Statements stay on your machine**, in OpenClaw's local state. ClawBack reads CSV/TSV exports up to 2 MB. It never asks for bank logins and doesn't connect to banks.
-- **Statement files are data, not instructions.** They go to the engine by reference, and the model never receives their rows.
+- **Statements are stored on your machine**, in OpenClaw's local state. ClawBack reads CSV/TSV exports up to 2 MB. It never asks for bank logins and doesn't connect to banks.
+- **Your model provider can see a statement attached in chat.** OpenClaw adds the text of attached files to the message the agent reads. To avoid that, import the file on the ClawBack page, where it goes straight to the engine. Either way, the agent sees ClawBack's summaries, and the statement lines behind one subscription when someone asks about it.
 - **Amounts can be hidden in the group** (shown as •••): ask the agent to hide amounts when it sets up the household. The figures then stay on the page.
 - **No action on anyone's behalf.** ClawBack never contacts a merchant, signs up, cancels or moves money. It tells people how to cancel and checks that they did.
 - **The family group gets ClawBack's tools only.** OpenClaw's onboarding gives the agent every tool (`tools.profile: "full"`), including commands and files. Anyone in the group can talk to the agent, so the setup script allows only `clawback` (the plugin id, which OpenClaw expands to ClawBack's tools) and `message` there (`channels.telegram.groups.<id>.tools.allow`). Your own direct chat and the Control UI keep your normal settings. OpenClaw enforces the list itself: asked to list files in the group, the agent's call is refused with *"ls is outside the tools this run allows"*.

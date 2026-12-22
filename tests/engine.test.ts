@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseStatement, sniffDelimiter, tokenize } from "../src/engine/csv.js";
 import { addMonths, parseDateWords, parseLengthWords, readStatementDate } from "../src/engine/dates.js";
 import { classifyCadence, detectAll, monthlyEquivalent } from "../src/engine/detect.js";
-import { callbackValue, checkinMessage, dueMessage, flagQuestion, MAX_CALLBACK_BYTES, ownerQuestion, parseCallback } from "../src/engine/digest.js";
+import { callbackValue, checkinMessage, dueMessage, flagQuestion, followUpQuestions, importSummaryMessages, MAX_CALLBACK_BYTES, ownerQuestion, parseCallback } from "../src/engine/digest.js";
 import {
   ClawbackError,
   createHousehold,
@@ -12,12 +12,13 @@ import {
   nameMerchant,
   runDue,
   setDemoToday,
+  setOwner,
   setupHousehold,
   totals,
 } from "../src/engine/ledger.js";
 import { formatMoney, parseMoney, parseMoneyWords } from "../src/engine/money.js";
 import { cleanDescriptor, identifyMerchant, validateProposedName } from "../src/engine/normalize.js";
-import type { Account, Transaction } from "../src/engine/types.js";
+import type { Account, Household, Transaction } from "../src/engine/types.js";
 
 const NOW = new Date("2026-12-19T18:00:00Z");
 
@@ -309,6 +310,28 @@ describe("ledger", () => {
     h = importStatement(h, { text: jan, fileName: "jan.csv", accountId: "chk", now: NOW }).household;
     expect(h.subscriptions.find((x) => x.id === id)!.status).toBe("cancelled_verified");
     expect(totals(h).clawedBackYearlyCents).toBe(1199 * 12);
+  });
+
+  it("asks if a quiet subscription was cancelled, but not once someone has said it was", () => {
+    const quiet = "Date,Description,Amount\n01/05/2027,NETFLIX.COM,-15.49\n02/05/2027,NETFLIX.COM,-15.49\n02/20/2027,KROGER #0614,-40.12\n";
+    const readQuiet = (h: Household) => {
+      const r = importStatement(setDemoToday(h, "2027-02-20", NOW).household, { text: quiet, fileName: "feb.csv", accountId: "chk", now: NOW });
+      const s = r.household.subscriptions.find((x) => x.merchantKey === "spotify")!;
+      expect(s.flags.map((f) => f.type)).toContain("maybe_stopped");
+      return { status: s.status, summary: importSummaryMessages(r.household, r.summary)[0]!.text, questions: followUpQuestions(r.household, r.summary).map((m) => m.text).join("\n") };
+    };
+    const id = family().subscriptions.find((s) => s.merchantKey === "spotify")!.id;
+    const owned = setOwner(family(), { subId: id, ownerId: "maya", actor: maya, now: NOW }).household;
+
+    const untouched = readQuiet(owned);
+    expect(untouched.status).toBe("maybe_stopped");
+    expect(untouched.summary).toContain("1 need a decision");
+    expect(untouched.questions).toContain("No Spotify charge since Dec 12. Did someone cancel it");
+
+    const cancelled = readQuiet(decide(owned, { subId: id, action: "done", actor: maya, now: NOW }).household);
+    expect(cancelled.status).toBe("cancelled_verified");
+    expect(cancelled.summary).not.toContain("need a decision");
+    expect(cancelled.questions).toBe("");
   });
 
   it("refuses impossible transitions", () => {

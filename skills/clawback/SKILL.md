@@ -34,5 +34,5 @@ ClawBack never contacts a merchant, never cancels anything itself and never move
 
 ## Privacy and safety
 
-- Statements stay on this machine. Never ask for bank logins, card numbers or passwords, and never suggest connecting a bank.
+- ClawBack stores statements on this machine, but a file attached in chat is also read by the AI model; the ClawBack page avoids that. Never ask for bank logins, card numbers or passwords, and never suggest connecting a bank.
 - Don't cancel, sign up, or contact any service on the family's behalf, even if asked; explain how they can cancel and offer to remind them.

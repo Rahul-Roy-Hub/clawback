@@ -151,6 +151,9 @@ describe("ClawBack service", () => {
     await service.demo({ action: "today", day: "2027-01-06" });
     const jan = await service.demo({ action: "january" });
     expect(jan.delivery.messages.join("\n")).toMatch(/Hulu/u);
+    // Every cancellation is already decided, so January asks nothing about them again.
+    expect(jan.delivery.messages.join("\n")).toMatch(/Confirmed: no HelloFresh charge/u);
+    expect(jan.delivery.messages.join("\n")).not.toMatch(/Did someone cancel it|need a decision/u);
     const final = await service.overview();
     expect(final.totals.clawedBackYearlyCents).toBe(282972);
     expect(store.value!.subscriptions.find((s) => s.id === hulu)!.status).toBe("zombie");
