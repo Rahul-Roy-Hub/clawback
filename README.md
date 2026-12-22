@@ -4,6 +4,8 @@
 
 [![Watch the ClawBack demo video on YouTube](https://i.ytimg.com/vi/w3EHyjtnfLI/maxresdefault.jpg)](https://youtu.be/w3EHyjtnfLI)
 
+**[Try the live demo](https://clawback-openclaw.vercel.app/)** in your browser, with nothing to install and no sign-in.
+
 ▶ Two short videos, both on sample data:
 
 - **[Quick tour](https://youtu.be/w3EHyjtnfLI)** (74 seconds): what ClawBack does, made from the web demo's real screens and screenshots of the Telegram group.
@@ -26,9 +28,11 @@ Built for the [DEV OpenClaw Challenge, Round 2](https://dev.to/challenges/opencl
 
 ## Try it in two minutes (no OpenClaw needed)
 
-The web demo runs ClawBack's real engine in your browser, on a fictional household, beside a simulated family chat. It needs Node.js 20.9 or later.
+The web demo runs ClawBack's real engine in your browser, on a fictional household, beside a simulated family chat.
 
-From the repository folder:
+**Online:** open **https://clawback-openclaw.vercel.app/**.
+
+**On your own computer** (Node.js 20.9 or later), from the repository folder:
 
 ```bash
 npm ci --ignore-scripts
@@ -37,7 +41,9 @@ npm run dev
 
 npm may warn about the engine version below Node 24.16. That's OpenClaw's minimum, and the web demo doesn't need it.
 
-Open http://localhost:3000. Then:
+Then open http://localhost:3000.
+
+Either way:
 
 - **Load the sample household** to see the dashboard filled in, or
 - **Start the story from day one** and step through it in the **Family chat** panel. Maya sends the checking exports, Sam sends his card export, Sam forwards a Disney+ trial receipt, the clock moves to Christmas Eve, and the January statements arrive. Switch between Maya, Sam and Leo to tap buttons as each of them.
